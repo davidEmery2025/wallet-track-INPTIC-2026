@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalletTrack — Dashboard Financier</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">WALLET-<span class="accent">TRACK</span></div>
+            <div class="menu">
+                <div class="btn-nav active"><i class="fa fa-home"></i> Dashboard</div>
+                <div class="btn-nav" id="btn-stats"><i class="fa fa-line-chart"></i> Stats</div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="welcome">
+                    <h1>Bonjour,</h1>
+                    <p>Bienvenue sur <strong>WalletTrack</strong></p>
+                </div>
+                <select id="currency-select" class="dropdown">
+                    <option value="XAF">XAF (FCFA)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                </select>
+            </header>
+
+            <section class="stats-grid" id="summary-cards">
+                </section>
+
+            <div class="actions">
+                <button class="btn btn-secondary" id="export-btn">Exporter CSV</button>
+                <button class="btn btn-primary" id="open-modal">Nouvelle Transaction</button>
+            </div>
+
+            <section class="history">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Catégorie</th>
+                            <th>Montant</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tx-table-body"></tbody>
+                </table>
+            </section>
+
+            <section class="charts-section">
+                <canvas id="expenseChart"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
